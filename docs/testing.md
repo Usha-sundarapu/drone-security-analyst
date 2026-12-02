@@ -314,40 +314,23 @@ This demonstrates that the alert system supports status tracking rather than onl
 
 ## 8. Conversational Agent Validation
 
-
-
-The conversational agent was tested with questions about stored observations.
-
-
+The dashboard's deterministic SecurityAnalystAgent was tested with questions about stored observations.
 
 Example interaction:
 
-
-
 **Question:** Where was the blue Ford F150 spotted?
-
-
 
 **Expected information:** The vehicle was spotted at the garage at 12:00.
 
-
-
 **Follow-up question:** What vehicle was spotted there?
 
-
-
-The context manager resolved the previously discussed vehicle and location and retrieved the corresponding observation.
-
-
+The dashboard's context manager resolved the previously discussed vehicle and location and retrieved the corresponding observation.
 
 A separate question about loitering near the main gate also retrieved the simulated person observation at 00:01.
 
-
+The LangChain agent provides a separate natural-language interface and is not currently integrated with this context manager.
 
 These demonstrations validate basic retrieval and follow-up behavior. They do not establish general-purpose reasoning accuracy.
-
-
-
 ## 9. Dynamic Input and Edge-Case Testing
 
 
@@ -470,3 +453,43 @@ The current prototype demonstrates the main components of an AI-assisted drone s
 
 
 
+
+
+## 11. Scalability Benchmark
+
+A local synthetic scalability benchmark was executed using isolated temporary SQLite databases. The test inserted and searched frame records at three dataset sizes.
+
+| Dataset Size | Frames Inserted | Search Results | Insertion Time | Search Time |
+|---:|---:|---:|---:|---:|
+| 100 | 100 | 100 | 0.0141 s | 0.0060 s |
+| 500 | 500 | 500 | 0.0240 s | 0.0114 s |
+| 1,000 | 1,000 | 1,000 | 0.0366 s | 0.0199 s |
+
+**Result:** All three test sizes passed. Every inserted frame was returned by the search query.
+
+**Method:** The benchmark used synthetic frame records and temporary databases. It measured batch insertion and object-description search time.
+
+**Limitation:** These results represent a small local database benchmark, not a production-scale or real-time drone performance test.
+
+## 13. Bonus Feature Validation
+
+### Video Summarization
+
+The dashboard video summarization feature was manually demonstrated using `test_video.mp4`.
+
+**Observed result:**
+- Indexed frames: 21
+- Detected objects: vehicle and person
+- Location: Test Property
+- The dashboard displayed a summary based on indexed frame descriptions.
+- The dashboard clearly identified the data as synthetic mock-VLM test data.
+
+The summarizer produces an evidence-based summary from stored frame descriptions; it does not claim independent semantic understanding of the complete video.
+
+### Suggested Questions and Contextual Follow-Ups
+
+The dashboard provides three suggested security questions covering main-gate loitering, vehicle detection, and follow-up activity.
+
+The suggested questions and conversational follow-up functionality were manually demonstrated. The analyst uses conversation context to interpret references to previously discussed objects and locations.
+
+**Result:** Both bonus features were demonstrated successfully in the dashboard and recorded for the submission.

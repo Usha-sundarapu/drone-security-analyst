@@ -41,7 +41,7 @@ _NL_FILLER = {
     "frame", "frames", "event", "events", "activity", "sighting", "sightings",
     "record", "records", "data", "details", "info", "information", "please",
     "real", "actual", "video", "videos", "simulated", "simulation", "sample", "mock",
-    "doing", "else", "more", "same", "that", "this", "these", "those", "it", "its",
+    "doing", "else", "more", "same", "that", "this", "these", "those", "it", "its", "other", "details", "that", "this", "same", "about",
 }
 
 _GENERIC_VEHICLE_WORDS = {"vehicle", "vehicles", "car", "cars", "auto", "automobile"}
@@ -426,9 +426,10 @@ class SecurityAnalystAgent:
 
         query_str = " ".join(meaningful) if meaningful else None
 
-        if not query_str and resolved.is_follow_up and resolved.resolved_object_query:
+        if resolved.is_follow_up and resolved.resolved_object_query:
             query_str = resolved.resolved_object_query
-        if not category and resolved.is_follow_up and resolved.resolved_category:
+
+        if resolved.is_follow_up and resolved.resolved_category:
             category = resolved.resolved_category
 
         return category, query_str

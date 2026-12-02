@@ -29,6 +29,7 @@ from src.config import (
 )
 from src.database import Database, tokenize
 from src.frame_indexer import FrameIndexer
+from src.video_summarizer import VideoSummarizer
 from src.security_agent import OllamaLLMClient, SecurityAnalystAgent
 
 st.set_page_config(
@@ -296,6 +297,31 @@ def main() -> None:
                         f"**{al['event_id']}** | {al['event_type']}"
                     )
                     st.markdown(f"**{al['description']}**")
+
+                    # Security recommendations based on detected alert type
+                    event_type = al.get("event_type", "").lower()
+
+                    recommendations = {
+                        "person_loitering": "Review the nearby camera footage and ask security personnel to verify the person's identity.",
+                        "unauthorized_person_restricted_area": "Immediately verify authorization and inspect the restricted area.",
+                        "suspicious_vehicle_presence": "Check the vehicle's registration and monitor its movement.",
+                        "boundary_movement": "Inspect the property boundary and check for possible unauthorized access.",
+                        "nighttime_unusual_activity": "Review the nighttime footage and verify whether the activity is authorized.",
+                        "multiple_detections_restricted": "Review all detected objects and verify access permissions.",
+                        "perimeter_activity": "Inspect the perimeter and verify whether the detected movement is authorized.",
+                    }
+
+                    recommendation = recommendations.get(
+                        event_type,
+                        "Review the related frame and verify the activity with security personnel."
+                    )
+
+                    st.markdown("**Recommended Security Action**")
+                    st.info(recommendation)
+
+                    if sev in ("HIGH", "CRITICAL") and status != "RESOLVED":
+                        st.warning("Priority: Prompt security review recommended.")
+
                     st.caption(
                         f"Timestamp: {al['timestamp'].replace('T', ' ')}"
                         f" | Location: {al['location']}"
@@ -339,6 +365,27 @@ def main() -> None:
                 agent.context.clear_session("dashboard-session")
                 st.session_state.chat_messages = []
                 st.rerun()
+            st.caption("Suggested Questions")
+
+            sug1, sug2, sug3 = st.columns(3)
+
+            if sug1.button("🚶 Main Gate Loitering", key="suggest_gate"):
+                q = "Was anyone loitering near the main gate?"
+                resp = agent.ask(q, session_id="dashboard-session")
+                st.session_state.chat_messages.append({"q": q, "resp": resp})
+                st.rerun()
+
+            if sug2.button("🚙 Blue Ford F150", key="suggest_vehicle"):
+                q = "Where was the blue Ford F150 spotted?"
+                resp = agent.ask(q, session_id="dashboard-session")
+                st.session_state.chat_messages.append({"q": q, "resp": resp})
+                st.rerun()
+
+            if sug3.button("⏱️ Follow-up Activity", key="suggest_followup"):
+                q = "What happened after the person was detected?"
+                resp = agent.ask(q, session_id="dashboard-session")
+                st.session_state.chat_messages.append({"q": q, "resp": resp})
+                st.rerun()
 
             if st.button("Ask Security Agent", type="primary") and question.strip():
                 resp = agent.ask(question, session_id="dashboard-session")
@@ -350,6 +397,65 @@ def main() -> None:
                 st.code(resp.answer, language=None)
                 if use_llm and not resp.llm_used:
                     st.caption(f"LLM fallback: {resp.llm_status}")
+                    # ---- Conversation Context Summary ----
+            session = agent.context.get_or_create_session("dashboard-session")
+
+            if session.turns:
+                st.markdown("#### Conversation Context Summary")
+
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Conversation Turns", len(session.turns))
+                col2.metric("Active Frames", len(session.active_frame_ids))
+                col3.metric("Active Locations", len(session.active_locations))
+
+                if session.active_objects:
+                    st.write("**Detected Objects:**", ", ".join(session.active_objects))
+
+                if session.last_person_object:
+                    st.write("**Recently Discussed Person:**", session.last_person_object)
+
+                if session.last_vehicle_object:
+                    st.write("**Recently Discussed Vehicle:**", session.last_vehicle_object)
+
+                if session.active_locations:
+                    st.write("**Locations:**", ", ".join(session.active_locations))
+
+                if session.first_timestamp and session.last_timestamp:
+                    st.write(
+                        "**Time Range:**",
+                        f"{session.first_timestamp} to {session.last_timestamp}"
+                    )
+
+                st.caption(f"Most Recent Question: {session.turns[-1].question}")
+            st.divider()
+            st.markdown("### Video Summarization")
+            st.caption("Generate an evidence-based summary from indexed video frame descriptions.")
+
+            video_files = sorted({
+                frame.get("video_file")
+                for frame in idx.search_videos(include_mock=True)
+                if frame.get("video_file")
+            })
+
+            if video_files:
+                selected_video = st.selectbox(
+                    "Select an indexed video",
+                    video_files,
+                    key="video_summary_select",
+                )
+
+                if st.button("Generate Video Summary", key="generate_video_summary"):
+                    result = VideoSummarizer(idx).summarize(selected_video)
+
+                    st.success(result["summary"])
+                    st.write("**Indexed frames:**", result["frame_count"])
+                    st.write("**Detected objects:**", ", ".join(result["objects"]) or "None")
+                    st.write("**Locations:**", ", ".join(result["locations"]) or "Unknown")
+
+                    if result["is_mock_data"]:
+                        st.warning("This summary is based on synthetic mock-VLM test data.")
+            else:
+                st.info("No indexed video frames are available for summarization.")
         else:
             sc1, sc2, sc3, sc4 = st.columns(4)
             kw = sc1.text_input("Object / Description / Event Keyword", placeholder="e.g. Ford F150 or loitering")

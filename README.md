@@ -370,3 +370,35 @@ This project is a prototype for demonstrating AI-assisted security monitoring. M
 **Purpose:** AI-assisted property security monitoring prototype  
 **Core technologies:** Python, OpenCV, Moondream, Ollama, LangChain, SQLite, Streamlit, and Pytest
 
+
+## AI Tools and Their Impact
+
+AI tools were used as development assistants throughout this project.
+
+| AI Tool | Contribution |
+|---|---|
+| ChatGPT | Helped with assignment understanding, project planning, troubleshooting, and documentation. |
+| Claude | Provided additional AI assistance during development. |
+| Cursor AI | Assisted with code writing, editing, and debugging. |
+| Google Antigravity | Supported the AI-assisted coding and development workflow. |
+
+AI tools helped accelerate development and improve problem-solving. The project implementation, integration, testing, and verification were carried out as part of the development process. AI-generated suggestions were reviewed and adapted to the project requirements.
+
+
+## 15. Bonus Features
+
+### Evidence-Based Video Summarization
+
+The dashboard includes a video summarization feature in the Search & AI Agent section. Users can select an indexed video and generate a concise summary using its stored frame descriptions.
+
+The summary displays:
+- Number of indexed frames.
+- Detected object categories.
+- Associated locations.
+- A summary of the indexed video descriptions.
+
+Synthetic mock-VLM data is clearly identified in the dashboard so that test footage is not mistaken for real-world AI detections.
+
+### Suggested Questions and Contextual Follow-Ups
+
+The conversational analyst provides suggested security questions to help users explore common events. The context manager also supports follow-up questions by using previously discussed objects, locations, and time references.

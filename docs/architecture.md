@@ -226,7 +226,7 @@ The context management functionality is implemented in:
 
 The context manager maintains relevant information from the current conversation.
 
-It helps the agent interpret follow-up questions that refer to previously discussed objects or locations.
+In the current implementation, context resolution is used by the dashboard's deterministic SecurityAnalystAgent to interpret follow-up questions that refer to previously discussed objects or locations.
 
 For example:
 
@@ -236,8 +236,9 @@ For example:
 
 The second question can use the previously established location and vehicle information to retrieve the relevant observation.
 
-The context manager is implemented in Python rather than relying on a separate hosted memory service.
+The LangChain agent provides a separate natural-language interface and is not currently integrated with this context manager.
 
+The context manager is implemented in Python rather than relying on a separate hosted memory service.
 ## 12. Dashboard and User Interface
 
 The dashboard is implemented in:
