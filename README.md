@@ -21,6 +21,10 @@ The prototype can:
 
 **Important:** The project includes simulated telemetry and synthetic test footage. The prototype demonstrates the processing pipeline and should not be considered a fully deployed real-world security system.
 
+### Project Architecture
+
+![Drone Security Analyst Architecture](drone-security-architecture.png.png)
+
 ## 2. Technology Stack
 
 | Component | Technology |
@@ -370,6 +374,7 @@ This project is a prototype for demonstrating AI-assisted security monitoring. M
 **Purpose:** AI-assisted property security monitoring prototype  
 **Core technologies:** Python, OpenCV, Moondream, Ollama, LangChain, SQLite, Streamlit, and Pytest
 
+<<<<<<< HEAD
 
 ## AI Tools and Their Impact
 
@@ -402,3 +407,8 @@ Synthetic mock-VLM data is clearly identified in the dashboard so that test foot
 ### Suggested Questions and Contextual Follow-Ups
 
 The conversational analyst provides suggested security questions to help users explore common events. The context manager also supports follow-up questions by using previously discussed objects, locations, and time references.
+=======
+## Author
+
+**Developed by:** Sundarapu Usha
+>>>>>>> origin/main
