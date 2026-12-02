@@ -36,46 +36,44 @@ The prototype can:
 
 ## 3. Project Structure
 
-```text
 drone-security-analyst/
-â”‚
-â”œâ”€â”€ app.py
-â”œâ”€â”€ dashboard.py
-â”œâ”€â”€ create_test_video.py
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ README.md
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ agent_tools.py
-â”‚   â”œâ”€â”€ alert_engine.py
-â”‚   â”œâ”€â”€ config.py
-â”‚   â”œâ”€â”€ context_manager.py
-â”‚   â”œâ”€â”€ database.py
-â”‚   â”œâ”€â”€ event_detector.py
-â”‚   â”œâ”€â”€ frame_indexer.py
-â”‚   â”œâ”€â”€ langchain_agent.py
-â”‚   â”œâ”€â”€ models.py
-â”‚   â”œâ”€â”€ security_agent.py
-â”‚   â”œâ”€â”€ simulator.py
-â”‚   â”œâ”€â”€ telemetry.py
-â”‚   â”œâ”€â”€ video_processor.py
-â”‚   â””â”€â”€ vlm_analyzer.py
-â”‚
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ ...
-â”‚
-â”œâ”€â”€ docs/
-â”‚   â””â”€â”€ ...
-â”‚
-â””â”€â”€ tests/
-    â””â”€â”€ ...
-```
+|
+|-- app.py
+|-- dashboard.py
+|-- create_test_video.py
+|-- requirements.txt
+|-- README.md
+|-- .env.example
+|-- .gitignore
+|
+|-- src/
+|   |-- agent_tools.py
+|   |-- alert_engine.py
+|   |-- config.py
+|   |-- context_manager.py
+|   |-- database.py
+|   |-- event_detector.py
+|   |-- frame_indexer.py
+|   |-- langchain_agent.py
+|   |-- models.py
+|   |-- security_agent.py
+|   |-- simulator.py
+|   |-- telemetry.py
+|   |-- video_processor.py
+|   |-- vlm_analyzer.py
+|
+|-- data/
+|   |-- ...
+|
+|-- docs/
+|   |-- ...
+|
+|-- tests/
+    |-- ...
 
 ## 4. Requirements
 
-- Python 3.10 or later (use a Python version compatible with the installed dependencies).
+- Python 3.14 (development and testing environment; other compatible versions may work).
 - Ollama installed and running locally.
 - Moondream model downloaded through Ollama.
 - Windows, Linux, or macOS with the required Python packages.
@@ -318,7 +316,7 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-The verified test run completed with **44 passing tests**.
+The latest verified test run completed with **44 passed, 0 failed, and 17 warnings**. The warnings are dependency deprecation warnings and did not affect test success.
 
 The tests cover the implemented application components, including database operations, indexing, video-processing logic, agent functionality, and alert-related behavior.
 
