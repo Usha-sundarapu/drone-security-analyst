@@ -34,42 +34,38 @@ The prototype can:
 | Dashboard | Streamlit |
 | Automated testing | Pytest |
 
+
 ## 3. Project Structure
 
+```text
 drone-security-analyst/
-|
-|-- app.py
-|-- dashboard.py
-|-- create_test_video.py
-|-- requirements.txt
-|-- README.md
-|-- .env.example
-|-- .gitignore
-|
-|-- src/
-|   |-- agent_tools.py
-|   |-- alert_engine.py
-|   |-- config.py
-|   |-- context_manager.py
-|   |-- database.py
-|   |-- event_detector.py
-|   |-- frame_indexer.py
-|   |-- langchain_agent.py
-|   |-- models.py
-|   |-- security_agent.py
-|   |-- simulator.py
-|   |-- telemetry.py
-|   |-- video_processor.py
-|   |-- vlm_analyzer.py
-|
-|-- data/
-|   |-- ...
-|
-|-- docs/
-|   |-- ...
-|
-|-- tests/
-    |-- ...
+├── app.py
+├── dashboard.py
+├── create_test_video.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── .gitignore
+├── src/
+│   ├── agent_tools.py
+│   ├── alert_engine.py
+│   ├── config.py
+│   ├── context_manager.py
+│   ├── database.py
+│   ├── event_detector.py
+│   ├── frame_indexer.py
+│   ├── langchain_agent.py
+│   ├── models.py
+│   ├── security_agent.py
+│   ├── simulator.py
+│   ├── telemetry.py
+│   ├── video_processor.py
+│   └── vlm_analyzer.py
+├── data/
+├── docs/
+└── tests/
+```
+
 
 ## 4. Requirements
 
