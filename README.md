@@ -374,3 +374,6 @@ This project is a prototype for demonstrating AI-assisted security monitoring. M
 **Purpose:** AI-assisted property security monitoring prototype  
 **Core technologies:** Python, OpenCV, Moondream, Ollama, LangChain, SQLite, Streamlit, and Pytest
 
+## Author
+
+**Developed by:** Sundarapu Usha
