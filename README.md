@@ -21,6 +21,10 @@ The prototype can:
 
 **Important:** The project includes simulated telemetry and synthetic test footage. The prototype demonstrates the processing pipeline and should not be considered a fully deployed real-world security system.
 
+### Project Architecture
+
+![Drone Security Analyst Architecture](drone-security-architecture.png.png)
+
 ## 2. Technology Stack
 
 | Component | Technology |
